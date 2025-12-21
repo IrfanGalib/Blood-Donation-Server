@@ -55,6 +55,31 @@ async function run() {
   }
 }
 
+// Dashboard Stats
+app.get("/dashboard-stats", async (req, res) => {
+  const totalUsers = await usersCollection.countDocuments();
+  const totalRequests = await donationCollection.countDocuments();
+  const totalFunds = 0;
+
+  res.send({
+    totalUsers,
+    totalRequests,
+    totalFunds,
+  });
+});
+
+// Donor Recent Requests
+app.get("/donation-requests", async (req, res) => {
+  const email = req.query.email;
+  const result = await donationCollection
+    .find({ requesterEmail: email })
+    .sort({ createdAt: -1 })
+    .toArray();
+
+  res.send(result);
+});
+
+
 run();
 
 app.get("/", (req, res) => {
