@@ -29,10 +29,8 @@ async function run() {
     const usersCollection = db.collection("users");
 
     // CREATE USER
-    app.post("/user", async (req, res) => {
+    app.post("/users", async (req, res) => {
       const user = req.body;
-
-      // prevent duplicate DB entry
       const exists = await usersCollection.findOne({ email: user.email });
       if (exists) {
         return res.send({ message: "User already exists" });
@@ -40,6 +38,14 @@ async function run() {
 
       user.createdAt = new Date();
       const result = await usersCollection.insertOne(user);
+      res.send(result);
+    });
+
+
+    app.get("/users/role/:email", async (req, res) => {
+
+      const email = req.params.email;
+      const result = await usersCollection.findOne({ email });
       res.send(result);
     });
 
