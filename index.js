@@ -109,6 +109,39 @@ app.get("/my-donation-requests/:email", async (req, res) => {
   res.send(result);
 });
 
+// GET ALL USERS
+app.get("/users", async (req, res) => {
+  const result = await usersCollection.find().toArray();
+  res.send(result);
+});
+
+// ADMIN UPDATE USER
+app.patch("/users/admin/:id", async (req, res) => {
+  const { id } = req.params;
+  const data = req.body;
+
+  const result = await usersCollection.updateOne(
+    { _id: new ObjectId(id) },
+    { $set: data }
+  );
+  res.send(result);
+});
+
+// GET ALL DONATION REQUESTS
+app.get("/donation-requests", async (req, res) => {
+  const result = await donationCollection.find().toArray();
+  res.send(result);
+});
+
+// UPDATE DONATION STATUS
+app.patch("/donation-requests/:id", async (req, res) => {
+  const result = await donationCollection.updateOne(
+    { _id: new ObjectId(req.params.id) },
+    { $set: req.body }
+  );
+  res.send(result);
+});
+
 
 run();
 
