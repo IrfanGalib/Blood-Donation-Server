@@ -1,9 +1,10 @@
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
-
 const app = express();
 const port = process.env.PORT || 5000;
+const { ObjectId } = require("mongodb");
+
 
 app.use(cors());
 app.use(express.json());
@@ -75,6 +76,19 @@ app.get("/donation-requests", async (req, res) => {
     .find({ requesterEmail: email })
     .sort({ createdAt: -1 })
     .toArray();
+
+  res.send(result);
+});
+
+// UPDATE USER PROFILE
+app.patch("/users/:id", async (req, res) => {
+  const id = req.params.id;
+  const updateData = req.body;
+
+  const result = await usersCollection.updateOne(
+    { _id: new ObjectId(id) },
+    { $set: updateData }
+  );
 
   res.send(result);
 });
