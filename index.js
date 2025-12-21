@@ -93,6 +93,22 @@ app.patch("/users/:id", async (req, res) => {
   res.send(result);
 });
 
+const donationCollection = db.collection("donationRequests");
+
+// CREATE
+app.post("/donation-requests", async (req, res) => {
+  const result = await donationCollection.insertOne(req.body);
+  res.send(result);
+});
+
+// DONOR REQUESTS
+app.get("/my-donation-requests/:email", async (req, res) => {
+  const result = await donationCollection
+    .find({ requesterEmail: req.params.email })
+    .toArray();
+  res.send(result);
+});
+
 
 run();
 
