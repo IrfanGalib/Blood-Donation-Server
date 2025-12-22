@@ -135,6 +135,27 @@ app.get("/donation-requests/:id", async (req, res) => {
   res.send(result);
 });
 
+// CONFIRM DONATION
+app.patch("/donation-requests/confirm/:id", async (req, res) => {
+  const id = req.params.id;
+  const donor = req.body;
+
+  const updateDoc = {
+    $set: {
+      status: "inprogress",
+      donorName: donor.name,
+      donorEmail: donor.email,
+    },
+  };
+
+  const result = await donationCollection.updateOne(
+    { _id: new ObjectId(id), status: "pending" },
+    updateDoc
+  );
+
+  res.send(result);
+});
+
 
 run();
 
