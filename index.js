@@ -2,12 +2,15 @@ const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 const { MongoClient, ObjectId, ServerApiVersion } = require("mongodb");
-const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY); // Initialize Stripe here
+const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY); 
 
 const app = express();
 const port = process.env.PORT || 5000;
 
-app.use(cors());
+app.use(cors({
+    origin: process.env.SITE_DOMAIN, 
+    credentials: true
+}));
 app.use(express.json());
 
 const uri = `mongodb+srv://${process.env.DB_USER}:${process.env.DB_PASS}@firstmongdbproject.yank7ts.mongodb.net/?appName=FirstMongDBProject`;
