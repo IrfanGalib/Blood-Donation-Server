@@ -94,11 +94,39 @@ async function run() {
         totalFunds: 0,
       });
     });
-
   } catch (error) {
     console.error("❌ Server Error:", error);
   }
 }
+
+// SEARCH DONORS
+app.get("/search-donors", async (req, res) => {
+  const { bloodGroup, district, upazila } = req.query;
+
+  const query = {
+    role: "donor",
+    status: "active",
+  };
+
+  if (bloodGroup) query.bloodGroup = bloodGroup;
+  if (district) query.district = district;
+  if (upazila) query.upazila = upazila;
+
+  const donors = await usersCollection
+    .find(query, {
+      projection: {
+        name: 1,
+        email: 1,
+        avatar: 1,
+        bloodGroup: 1,
+        district: 1,
+        upazila: 1,
+      },
+    })
+    .toArray();
+
+  res.send(donors);
+});
 
 run();
 
