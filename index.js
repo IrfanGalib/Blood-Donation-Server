@@ -22,7 +22,7 @@ const client = new MongoClient(uri, {
 
 let usersCollection;
 let donationCollection;
-let fundingCollection; // Define this variable
+let fundingCollection; 
 
 async function run() {
   try {
@@ -31,7 +31,7 @@ async function run() {
 
     usersCollection = db.collection("users");
     donationCollection = db.collection("donationRequests");
-    fundingCollection = db.collection("funding"); // Initialize collection
+    fundingCollection = db.collection("funding"); 
 
     console.log("✅ MongoDB Connected");
 
