@@ -153,6 +153,33 @@ app.patch("/donation-requests/confirm/:id", async (req, res) => {
     updateDoc
   );
 
+  const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY);
+
+// Payment Intent
+app.post("/create-payment-intent", async (req, res) => {
+  const { price } = req.body;
+  const amount = parseInt(price * 100); // Stripe uses cents
+  const paymentIntent = await stripe.paymentIntents.create({
+    amount: amount,
+    currency: "usd",
+    payment_method_types: ["card"],
+  });
+  res.send({ clientSecret: paymentIntent.client_secret });
+});
+
+// Save Fund
+app.post("/funding", async (req, res) => {
+  const fund = req.body;
+  const result = await fundingCollection.insertOne(fund);
+  res.send(result);
+});
+
+// Get All Funds
+app.get("/funding", async (req, res) => {
+  const result = await fundingCollection.find().sort({ date: -1 }).toArray();
+  res.send(result);
+});
+
   res.send(result);
 });
 
